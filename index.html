@@ -53,6 +53,8 @@
         button:hover { background: #5a67d8; }
         .btn-danger { background: #dc2626; }
         .btn-danger:hover { background: #b91c1c; }
+        .btn-success { background: #10b981; }
+        .btn-success:hover { background: #059669; }
         .class-card {
             display: inline-block;
             background: #f0f0f0;
@@ -81,31 +83,40 @@
             margin: 8px 0;
         }
         table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; vertical-align: middle; }
         th { background: #667eea; color: white; }
         .stat-card { background: #f3f4f6; border-radius: 12px; padding: 12px; text-align: center; }
-        .attendance-cell { cursor: pointer; padding: 6px; border-radius: 6px; }
+        .attendance-cell { cursor: pointer; padding: 6px; border-radius: 6px; min-width: 50px; }
         .present { background-color: #d1fae5; color: #065f46; }
         .absent { background-color: #fee2e2; color: #991b1b; }
-        .payment-badge { padding: 4px 8px; border-radius: 20px; font-size: 0.75rem; cursor: pointer; }
+        .not-enrolled { background-color: #f3f4f6; color: #9ca3af; cursor: default; }
+        .payment-badge { padding: 4px 8px; border-radius: 20px; font-size: 0.75rem; cursor: pointer; display: inline-block; }
         .payment-paid { background: #d1fae5; color: #065f46; }
         .payment-overdue { background: #fee2e2; color: #991b1b; }
+        .payment-not-enrolled { background: #f3f4f6; color: #9ca3af; }
         .nav-tabs .nav-link { color: #4b5563; font-weight: 500; }
         .nav-tabs .nav-link.active { color: #667eea; border-bottom: 3px solid #667eea; }
         .slider-group { background: #f1f5f9; padding: 15px; border-radius: 12px; margin: 15px 0; }
-        .slider-value { background: #667eea; color: white; padding: 2px 8px; border-radius: 20px; }
-        .level-badge { font-size: 0.7rem; padding: 2px 6px; border-radius: 12px; margin-right: 5px; }
-        .level-primaire { background: #10b981; color: white; }
-        .level-college { background: #3b82f6; color: white; }
-        .level-lycee { background: #f59e0b; color: white; }
-        .level-universite { background: #8b5cf6; color: white; }
+        .slider-value { background: #667eea; color: white; padding: 2px 8px; border-radius: 20px; display: inline-block; min-width: 40px; text-align: center; }
+        .enrollment-row {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .total-price-display { background: #fef3c7; padding: 10px; border-radius: 10px; text-align: center; font-size: 1.2rem; font-weight: bold; }
+        .subject-badge { background: #e0e7ff; padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; margin: 2px; display: inline-block; }
+        .session-badge { background: #dbeafe; padding: 2px 6px; border-radius: 12px; font-size: 0.7rem; margin: 2px; display: inline-block; }
+        .table-attendance th { font-size: 0.75rem; padding: 4px; }
+        .table-attendance td { font-size: 0.75rem; padding: 4px; }
     </style>
 </head>
 <body>
 <div class="container">
     <div class="card text-center">
         <h1 style="border: none;">🏫 نظام إدارة المركز التعليمي المتكامل</h1>
-        <p>جدولة الحصص (حصتان + مدة + استراحة) + متابعة التلاميذ والمالية</p>
+        <p>جدولة الحصص (حصتان في الأسبوع لكل مادة) + متابعة الحضور والدفع الشهري</p>
     </div>
 
     <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
@@ -134,20 +145,9 @@
                     <div class="form-group"><label>المادة</label><input type="text" id="teacherSubject" placeholder="المادة"></div>
                     <div class="form-group"><label>المستوى</label>
                         <select id="teacherLevel">
-                            <optgroup label="📚 ابتدائي">
-                                <option>الابتدائي - سنة 1</option><option>الابتدائي - سنة 2</option><option>الابتدائي - سنة 3</option>
-                                <option>الابتدائي - سنة 4</option><option>الابتدائي - سنة 5</option><option>الابتدائي - سنة 6</option>
-                            </optgroup>
-                            <optgroup label="📚 إعدادي">
-                                <option>الإعدادي - سنة 1</option><option>الإعدادي - سنة 2</option><option>الإعدادي - سنة 3</option>
-                            </optgroup>
-                            <optgroup label="📚 ثانوي">
-                                <option>الثانوي - جذع مشترك</option><option>الثانوي - أولى باك</option><option>الثانوي - ثانية باك</option>
-                            </optgroup>
-                            <optgroup label="🎓 جامعة">
-                                <option>الجامعة - سنة 1</option><option>الجامعة - سنة 2</option><option>الجامعة - سنة 3</option>
-                                <option>الجامعة - ماستر</option><option>الجامعة - دكتوراه</option>
-                            </optgroup>
+                            <optgroup label="📚 ابتدائي"><option>الابتدائي - سنة 1</option><option>الابتدائي - سنة 2</option><option>الابتدائي - سنة 3</option><option>الابتدائي - سنة 4</option><option>الابتدائي - سنة 5</option><option>الابتدائي - سنة 6</option></optgroup>
+                            <optgroup label="📚 إعدادي"><option>الإعدادي - سنة 1</option><option>الإعدادي - سنة 2</option><option>الإعدادي - سنة 3</option></optgroup>
+                            <optgroup label="📚 ثانوي"><option>الثانوي - جذع مشترك</option><option>الثانوي - أولى باك</option><option>الثانوي - ثانية باك</option></optgroup>
                         </select>
                     </div>
                     <div class="form-group"><button id="addTeacherBtn">➕ إضافة</button></div>
@@ -155,15 +155,21 @@
             </div>
 
             <div class="card">
-                <h2>📖 إضافة مجموعة جديدة (حصتان)</h2>
+                <h2>📖 إضافة مجموعة جديدة (حصتان في الأسبوع)</h2>
                 <div class="form-row">
                     <div class="form-group"><label>اختر الأستاذ</label><select id="teacherSelect"></select></div>
                     <div class="form-group"><label>اسم المجموعة</label><input type="text" id="groupName" placeholder="مثال: مجموعة الرياضيات"></div>
                 </div>
                 <div class="slider-group">
                     <div class="form-row">
-                        <div class="form-group"><label>⏱️ مدة الحصة: <span id="durationValue">90</span> دقيقة</label><input type="range" id="durationSlider" min="30" max="180" step="15" value="90"></div>
-                        <div class="form-group"><label>☕ الاستراحة: <span id="breakValue">15</span> دقيقة</label><input type="range" id="breakSlider" min="0" max="60" step="5" value="15"></div>
+                        <div class="form-group">
+                            <label>⏱️ مدة الحصة: <span id="durationValue" class="slider-value">90</span> دقيقة</label>
+                            <input type="range" id="durationSlider" min="30" max="180" step="15" value="90">
+                        </div>
+                        <div class="form-group">
+                            <label>☕ الاستراحة: <span id="breakValue" class="slider-value">15</span> دقيقة</label>
+                            <input type="range" id="breakSlider" min="0" max="60" step="5" value="15">
+                        </div>
                     </div>
                 </div>
                 <div class="session-block">
@@ -200,37 +206,39 @@
                 <form id="studentForm">
                     <input type="hidden" id="editStudentId">
                     <div class="form-row">
-                        <div class="form-group"><label>الاسم الكامل</label><input type="text" id="studentName" required></div>
-                        <div class="form-group"><label>المستوى الدراسي</label>
+                        <div class="form-group"><label>الاسم الكامل *</label><input type="text" id="studentName" required></div>
+                        <div class="form-group"><label>المستوى الدراسي *</label>
                             <select id="studentLevel" required>
                                 <option value="">-- اختر المستوى --</option>
-                                <optgroup label="📚 ابتدائي">
-                                    <option>الابتدائي - سنة 1</option><option>الابتدائي - سنة 2</option><option>الابتدائي - سنة 3</option>
-                                    <option>الابتدائي - سنة 4</option><option>الابتدائي - سنة 5</option><option>الابتدائي - سنة 6</option>
-                                </optgroup>
-                                <optgroup label="📚 إعدادي">
-                                    <option>الإعدادي - سنة 1</option><option>الإعدادي - سنة 2</option><option>الإعدادي - سنة 3</option>
-                                </optgroup>
-                                <optgroup label="📚 ثانوي">
-                                    <option>الثانوي - جذع مشترك</option><option>الثانوي - أولى باك</option><option>الثانوي - ثانية باك</option>
-                                </optgroup>
-                                <optgroup label="🎓 جامعة">
-                                    <option>الجامعة - سنة 1</option><option>الجامعة - سنة 2</option><option>الجامعة - سنة 3</option>
-                                    <option>الجامعة - ماستر</option><option>الجامعة - دكتوراه</option>
-                                </optgroup>
+                                <optgroup label="📚 ابتدائي"><option>الابتدائي - سنة 1</option><option>الابتدائي - سنة 2</option><option>الابتدائي - سنة 3</option><option>الابتدائي - سنة 4</option><option>الابتدائي - سنة 5</option><option>الابتدائي - سنة 6</option></optgroup>
+                                <optgroup label="📚 إعدادي"><option>الإعدادي - سنة 1</option><option>الإعدادي - سنة 2</option><option>الإعدادي - سنة 3</option></optgroup>
+                                <optgroup label="📚 ثانوي"><option>الثانوي - جذع مشترك</option><option>الثانوي - أولى باك</option><option>الثانوي - ثانية باك</option></optgroup>
                             </select>
                         </div>
                     </div>
+                    
                     <div class="form-row">
-                        <div class="form-group"><label>اختر المجموعة (المادة - الأستاذ)</label><select id="studentGroupSelect" required></select></div>
-                        <div class="form-group"><label>السعر (درهم)</label><input type="number" id="totalPrice" readonly style="background:#f3f4f6;"></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label>نوع الدفع</label><select id="billingType"><option value="full">كامل</option><option value="discount">خصم</option></select></div>
+                        <div class="form-group"><label>نوع الدفع</label>
+                            <select id="billingType">
+                                <option value="full">كامل (بدون خصم)</option>
+                                <option value="discount">خصم على المجموع</option>
+                            </select>
+                        </div>
                         <div class="form-group" id="discountGroup"><label>نسبة الخصم (%)</label><input type="number" id="discountPercent" value="0" min="0" max="100"></div>
                     </div>
-                    <div class="form-row">
-                        <button type="submit">💾 حفظ التلميذ</button>
+                    
+                    <div class="mt-3">
+                        <label class="fw-bold"><i class="fas fa-book"></i> المواد المسجل فيها (لكل مادة تاريخ بدء التسجيل):</label>
+                        <div id="enrollmentsContainer"></div>
+                        <button type="button" id="addSubjectBtn" class="btn btn-sm btn-success mt-2"><i class="fas fa-plus"></i> إضافة مادة أخرى</button>
+                    </div>
+                    
+                    <div class="total-price-display mt-3">
+                        <i class="fas fa-money-bill-wave"></i> المجموع الإجمالي: <span id="totalPriceDisplay">0</span> درهم
+                    </div>
+                    
+                    <div class="form-row mt-3">
+                        <button type="submit" id="saveStudentBtn">💾 حفظ التلميذ</button>
                         <button type="button" id="cancelEditBtn" class="btn-secondary" style="background:#9ca3af;">إلغاء</button>
                     </div>
                 </form>
@@ -242,20 +250,29 @@
             </div>
         </div>
 
-        <!-- تبويب الحضور والدفع -->
+        <!-- تبويب الحضور -->
         <div class="tab-pane fade" id="attendance">
             <div class="card">
                 <h2>📅 مراقبة الحضور والدفع الشهري</h2>
                 <div class="form-row">
                     <div class="form-group"><label>المجموعة</label><select id="attendanceGroupSelect"></select></div>
                     <div class="form-group"><label>الشهر</label><input type="month" id="attendanceMonth"></div>
-                    <div class="form-group"><button id="loadAttendanceBtn">عرض الجدول</button></div>
+                    <div class="form-group"><button id="loadAttendanceBtn" class="btn btn-primary">عرض الجدول</button></div>
                 </div>
                 <div id="attendanceTable" class="mt-3"></div>
+                <div class="alert alert-info mt-2 small">
+                    <i class="fas fa-info-circle"></i> ملاحظات: 
+                    <ul class="mb-0 mt-1">
+                        <li>كل مادة لها <strong>حصتان في الأسبوع</strong> (الأيام محددة في الجدولة)</li>
+                        <li>الخلايا <span class="badge bg-light">الرمادية</span> تعني أن التلميذ لم يكن مسجلاً في هذه المادة خلال هذا الشهر</li>
+                        <li>✅ = حاضر | ❌ = غائب | انقر لتغيير الحالة</li>
+                        <li>انقر على حالة الدفع لتغييرها (مدفوع/غير مدفوع)</li>
+                    </ul>
+                </div>
             </div>
         </div>
 
-        <!-- تبويب المصاريف والإحصائيات -->
+        <!-- تبويب المصاريف -->
         <div class="tab-pane fade" id="expenses">
             <div class="card">
                 <h2>💰 إدارة المصاريف</h2>
@@ -289,7 +306,7 @@ function getEnd(start, dur) { return toTime(toMinutes(start) + dur); }
 
 // ===================== البيانات العامة =====================
 let numClasses = 5;
-let teachers = [];     // { id, name, subject, level, groups: [{ id, name, duration, breakTime, session1, session2, class1, class2 }] }
+let teachers = [];
 let students = [];
 let expenses = [];
 let attendance = {};
@@ -312,15 +329,6 @@ function canAddSession(day, start, dur, classNum, excludeGroupId = null) {
     return true;
 }
 
-function checkSessionsOverlap(s1, s2, breakTime) {
-    if(s1.day !== s2.day || s1.class !== s2.class) return false;
-    let start1 = toMinutes(s1.start), end1 = start1 + s1.dur;
-    let start2 = toMinutes(s2.start), end2 = start2 + s2.dur;
-    if(start2 >= end1 && (start2 - end1) < breakTime) return true;
-    if(!(end1 <= start2 || end2 <= start1)) return true;
-    return false;
-}
-
 function saveAll() {
     localStorage.setItem('numClasses', numClasses);
     localStorage.setItem('teachers', JSON.stringify(teachers));
@@ -328,6 +336,7 @@ function saveAll() {
     localStorage.setItem('expenses', JSON.stringify(expenses));
     localStorage.setItem('attendance', JSON.stringify(attendance));
     localStorage.setItem('payments', JSON.stringify(payments));
+    console.log("✅ تم حفظ البيانات", { studentsCount: students.length });
 }
 
 function loadAll() {
@@ -349,10 +358,13 @@ function loadAll() {
     
     let a = localStorage.getItem('attendance');
     if(a) attendance = JSON.parse(a);
+    else attendance = {};
     
     let p = localStorage.getItem('payments');
     if(p) payments = JSON.parse(p);
+    else payments = {};
     
+    console.log("📂 تم تحميل البيانات", { studentsCount: students.length, teachersCount: teachers.length });
     updateUI();
 }
 
@@ -431,7 +443,6 @@ function addGroup() {
         sessions.push({ day, start: `${hour}:${minute}`, dur: duration, class: classNum });
     }
     
-    // التحقق من الاستراحة
     if(sessions[0].day === sessions[1].day && sessions[0].class === sessions[1].class) {
         let end1 = toMinutes(sessions[0].start) + duration;
         let start2 = toMinutes(sessions[1].start);
@@ -441,7 +452,6 @@ function addGroup() {
         }
     }
     
-    // التحقق من التعارض مع الحصص الأخرى
     for(let s of sessions) {
         if(!canAddSession(s.day, s.start, s.dur, s.class)) {
             Swal.fire('تنبيه', `تعارض: الفصل ${s.class} يوم ${s.day} الساعة ${s.start}`, 'warning');
@@ -471,18 +481,17 @@ function addGroup() {
 }
 
 function deleteTeacher(id) {
-    Swal.fire({ title: 'تأكيد الحذف', text: 'هل أنت متأكد من حذف هذا الأستاذ وجميع مجموعاته؟', icon: 'warning', showCancelButton: true, confirmButtonText: 'نعم، احذف', cancelButtonText: 'إلغاء' }).then(res => {
+    Swal.fire({ title: 'تأكيد الحذف', text: 'هل أنت متأكد من حذف هذا الأستاذ؟', icon: 'warning', showCancelButton: true }).then(res => {
         if(res.isConfirmed) {
             teachers = teachers.filter(t => t.id !== id);
             saveAll();
             updateUI();
-            Swal.fire('تم الحذف', 'تم حذف الأستاذ بنجاح', 'success');
         }
     });
 }
 
 function deleteGroup(teacherId, groupId) {
-    Swal.fire({ title: 'تأكيد الحذف', text: 'هل أنت متأكد من حذف هذه المجموعة؟', icon: 'warning', showCancelButton: true, confirmButtonText: 'نعم', cancelButtonText: 'إلغاء' }).then(res => {
+    Swal.fire({ title: 'تأكيد الحذف', text: 'حذف هذه المجموعة؟', icon: 'warning', showCancelButton: true }).then(res => {
         if(res.isConfirmed) {
             let teacher = teachers.find(t => t.id === teacherId);
             if(teacher) teacher.groups = teacher.groups.filter(g => g.id !== groupId);
@@ -500,75 +509,103 @@ function displayScheduleTable() {
             all.push({ day: g.session2.day, start: g.session2.start, end: getEnd(g.session2.start, g.duration), dur: g.duration, class: g.class2, group: g.name, teacher: t.name, subject: t.subject, break: '-' });
         }
     }
-    if(all.length === 0) { document.getElementById('scheduleTable').innerHTML = '<p class="text-center text-muted">لا توجد حصص مسجلة</p>'; return; }
-    let html = `<table><th>اليوم</th><th>البداية</th><th>النهاية</th><th>المدة</th><th>الفصل</th><th>المجموعة</th><th>الأستاذ</th><th>المادة</th><th>استراحة</th></tr>`;
-    for(let s of all) {
-        html += `<tr><td>${s.day}</td><td>${s.start}</td><td>${s.end}</td><td>${s.dur} دقيقة</td><td>فصل ${s.class}</td><td>${s.group}</td><td>${s.teacher}</td><td>${s.subject}</td><td>${s.break} دقيقة</td></tr>`;
-    }
+    if(all.length === 0) { document.getElementById('scheduleTable').innerHTML = '<p class="text-center">لا توجد حصص</p>'; return; }
+    let html = `<table class="table table-bordered"><thead><tr><th>اليوم</th><th>البداية</th><th>النهاية</th><th>المدة</th><th>الفصل</th><th>المجموعة</th><th>الأستاذ</th><th>المادة</th><th>استراحة</th></tr></thead><tbody>`;
+    for(let s of all) html += `<tr><td>${s.day}</td><td>${s.start}</td><td>${s.end}</td><td>${s.dur} دقيقة</td><td>فصل ${s.class}</td><td>${s.group}</td><td>${s.teacher}</td><td>${s.subject}</td><td>${s.break} دقيقة</td></tr>`;
+    html += '</tbody></table>';
     document.getElementById('scheduleTable').innerHTML = html;
 }
 
 function displayTeachersList() {
     let cont = document.getElementById('teachersList');
-    if(teachers.length === 0) { cont.innerHTML = '<p class="text-center text-muted">لا يوجد أساتذة مسجلون</p>'; return; }
-    cont.innerHTML = teachers.map(t => {
-        let levelClass = '';
-        if(t.level.includes('ابتدائي')) levelClass = 'level-primaire';
-        else if(t.level.includes('إعدادي')) levelClass = 'level-college';
-        else if(t.level.includes('ثانوي')) levelClass = 'level-lycee';
-        else levelClass = 'level-universite';
-        return `
+    if(teachers.length === 0) { cont.innerHTML = '<p class="text-center">لا يوجد أساتذة</p>'; return; }
+    cont.innerHTML = teachers.map(t => `
         <div class="border rounded p-3 mb-3">
             <div class="d-flex justify-content-between align-items-center flex-wrap">
-                <div><strong><i class="fas fa-chalkboard-teacher"></i> ${t.name}</strong> | ${t.subject} <span class="level-badge ${levelClass}">${t.level}</span></div>
-                <button class="btn btn-sm btn-danger" onclick="deleteTeacher(${t.id})"><i class="fas fa-trash"></i> حذف</button>
+                <div><strong><i class="fas fa-chalkboard-teacher"></i> ${t.name}</strong> | ${t.subject} | ${t.level}</div>
+                <button class="btn btn-sm btn-danger" onclick="deleteTeacher(${t.id})">حذف</button>
             </div>
             <div class="mt-2">
-                <strong><i class="fas fa-users"></i> المجموعات:</strong>
                 ${t.groups.length ? t.groups.map(g => `
-                    <div class="group-item d-flex justify-content-between align-items-center flex-wrap">
-                        <div><i class="fas fa-layer-group"></i> <strong>${g.name}</strong><br>
-                        <small class="text-muted">📅 ${g.session1.day} ${g.session1.start} / ${g.session2.day} ${g.session2.start} | ⏱️ مدة ${g.duration} دقيقة | استراحة ${g.breakTime} دقيقة | 🪑 فصول ${g.class1} / ${g.class2}</small></div>
-                        <button class="btn btn-sm btn-outline-danger" onclick="deleteGroup(${t.id},${g.id})"><i class="fas fa-times"></i></button>
+                    <div class="group-item d-flex justify-content-between align-items-center">
+                        <div><strong>${g.name}</strong><br><small>📅 ${g.session1.day} ${g.session1.start} / ${g.session2.day} ${g.session2.start} | ⏱️ مدة ${g.duration} دقيقة | ☕ استراحة ${g.breakTime} دقيقة | 🪑 فصول ${g.class1}/${g.class2}</small></div>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteGroup(${t.id},${g.id})"><i class="fas fa-trash"></i></button>
                     </div>
                 `).join('') : '<small class="text-muted">لا توجد مجموعات</small>'}
             </div>
         </div>
-    `}).join('');
+    `).join('');
 }
 
 // ===================== دوال التلاميذ =====================
-function updateGroupSelects() {
+function addEnrollmentRow(groupId = '', price = '', enrollmentDate = '') {
     let studentLevel = document.getElementById('studentLevel').value;
-    let groupSelect = document.getElementById('studentGroupSelect');
-    groupSelect.innerHTML = '<option value="">-- اختر المجموعة --</option>';
+    let container = document.getElementById('enrollmentsContainer');
+    let today = new Date().toISOString().split('T')[0];
+    let row = document.createElement('div');
+    row.className = 'enrollment-row';
+    row.innerHTML = `
+        <div class="form-row">
+            <div class="form-group"><label>المادة/المجموعة</label>
+                <select class="group-select" style="width:100%">
+                    <option value="">-- اختر المادة --</option>
+                    ${getGroupsOptions(studentLevel)}
+                </select>
+            </div>
+            <div class="form-group"><label>سعر المادة (درهم/شهر)</label>
+                <input type="number" class="price-input" placeholder="السعر" value="${price}" step="0.01" style="width:100%">
+            </div>
+            <div class="form-group"><label>تاريخ بدء التسجيل</label>
+                <input type="date" class="date-input" value="${enrollmentDate || today}" style="width:100%">
+                <small class="text-muted">من هذا التاريخ يبدأ احتساب الحضور</small>
+            </div>
+            <div class="form-group" style="flex:0 0 auto"><button type="button" class="btn btn-sm btn-danger remove-row" style="margin-top:28px"><i class="fas fa-times"></i></button></div>
+        </div>
+    `;
+    if(groupId) {
+        let select = row.querySelector('.group-select');
+        setTimeout(() => { select.value = groupId; }, 50);
+    }
+    row.querySelector('.remove-row').addEventListener('click', () => row.remove());
+    row.querySelector('.group-select').addEventListener('change', () => updateTotalPrice());
+    row.querySelector('.price-input').addEventListener('input', () => updateTotalPrice());
+    container.appendChild(row);
+    updateTotalPrice();
+}
+
+function getGroupsOptions(studentLevel) {
+    let options = '<option value="">-- اختر المادة --</option>';
     for(let t of teachers) {
         if(studentLevel && !t.level.includes(studentLevel) && !studentLevel.includes(t.level)) continue;
         for(let g of t.groups) {
-            groupSelect.innerHTML += `<option value="${g.id}">📚 ${g.name} | 👨‍🏫 ${t.name} (${t.subject}) | 🪑 فصل ${g.class1} | 🕒 ${g.session1.day} ${g.session1.start}</option>`;
+            options += `<option value="${g.id}">📚 ${g.name} | 👨‍🏫 ${t.name} (${t.subject}) | 🪑 فصل ${g.class1} | 📅 ${g.session1.day} / ${g.session2.day}</option>`;
         }
     }
-    groupSelect.onchange = () => calculatePrice();
-    
-    let attSelect = document.getElementById('attendanceGroupSelect');
-    attSelect.innerHTML = '<option value="">-- اختر مجموعة --</option>';
-    for(let t of teachers) {
-        for(let g of t.groups) {
-            attSelect.innerHTML += `<option value="${g.id}">${g.name} (${t.name} - ${t.subject})</option>`;
-        }
-    }
+    return options;
 }
 
-function calculatePrice() {
-    let price = 200;
-    document.getElementById('totalPrice').value = price;
+function updateTotalPrice() {
+    let total = 0;
+    document.querySelectorAll('.enrollment-row').forEach(row => {
+        let price = parseFloat(row.querySelector('.price-input').value) || 0;
+        total += price;
+    });
     let billingType = document.getElementById('billingType').value;
     let discount = parseFloat(document.getElementById('discountPercent').value) || 0;
-    if(billingType === 'discount') {
-        document.getElementById('totalPrice').value = (price * (1 - discount/100)).toFixed(2);
-    } else {
-        document.getElementById('totalPrice').value = price;
-    }
+    let finalTotal = total;
+    if(billingType === 'discount') finalTotal = total * (1 - discount/100);
+    document.getElementById('totalPriceDisplay').innerText = finalTotal.toFixed(2);
+}
+
+function updateGroupSelectsOptions() {
+    let studentLevel = document.getElementById('studentLevel').value;
+    let options = getGroupsOptions(studentLevel);
+    document.querySelectorAll('.group-select').forEach(select => {
+        let currentVal = select.value;
+        select.innerHTML = options;
+        if(currentVal) select.value = currentVal;
+    });
+    updateTotalPrice();
 }
 
 function saveStudent(e) {
@@ -576,24 +613,62 @@ function saveStudent(e) {
     let id = document.getElementById('editStudentId').value;
     let name = document.getElementById('studentName').value.trim();
     let level = document.getElementById('studentLevel').value;
-    let groupId = document.getElementById('studentGroupSelect').value;
-    let totalPrice = parseFloat(document.getElementById('totalPrice').value) || 0;
     let billingType = document.getElementById('billingType').value;
     let discount = parseFloat(document.getElementById('discountPercent').value) || 0;
     
-    if(!name || !level || !groupId) { Swal.fire('تنبيه', 'الرجاء إكمال جميع البيانات', 'warning'); return; }
-    
-    let groupInfo = null;
-    for(let t of teachers) {
-        let g = t.groups.find(g => g.id == groupId);
-        if(g) { groupInfo = { groupId: g.id, groupName: g.name, teacherName: t.name, subject: t.subject, classNumber: g.class1 }; break; }
+    if(!name || !level) { 
+        Swal.fire('تنبيه', 'الرجاء إدخال اسم التلميذ والمستوى', 'warning'); 
+        return; 
     }
-    if(!groupInfo) { Swal.fire('خطأ', 'المجموعة غير موجودة', 'error'); return; }
+    
+    let enrollments = [];
+    let rows = document.querySelectorAll('.enrollment-row');
+    if(rows.length === 0) { 
+        Swal.fire('تنبيه', 'الرجاء إضافة مادة واحدة على الأقل', 'warning'); 
+        return; 
+    }
+    
+    for(let row of rows) {
+        let groupId = row.querySelector('.group-select').value;
+        let price = parseFloat(row.querySelector('.price-input').value) || 0;
+        let startDate = row.querySelector('.date-input').value;
+        
+        if(!groupId) { 
+            Swal.fire('تنبيه', 'الرجاء اختيار المادة لكل صف', 'warning'); 
+            return; 
+        }
+        
+        let groupInfo = null;
+        for(let t of teachers) {
+            let g = t.groups.find(g => g.id == groupId);
+            if(g) { 
+                groupInfo = { 
+                    groupId: g.id, 
+                    groupName: g.name, 
+                    teacherName: t.name, 
+                    subject: t.subject, 
+                    classNumber: g.class1,
+                    session1: g.session1,
+                    session2: g.session2,
+                    duration: g.duration,
+                    price: price,
+                    startDate: startDate
+                }; 
+                break; 
+            }
+        }
+        if(groupInfo) enrollments.push(groupInfo);
+    }
+    
+    let totalPrice = enrollments.reduce((sum, e) => sum + e.price, 0);
+    let finalPrice = billingType === 'discount' ? totalPrice * (1 - discount/100) : totalPrice;
     
     let student = {
         id: id ? parseInt(id) : Date.now(),
-        name, level,
-        enrollment: { ...groupInfo, totalPrice, date: new Date().toISOString().split('T')[0] },
+        name: name,
+        level: level,
+        enrollments: enrollments,
+        totalPrice: finalPrice,
         billing: { type: billingType, discount: discount }
     };
     
@@ -603,28 +678,36 @@ function saveStudent(e) {
     } else {
         students.push(student);
     }
+    
     saveAll();
     updateUI();
+    
     document.getElementById('studentForm').reset();
+    document.getElementById('enrollmentsContainer').innerHTML = '';
     document.getElementById('editStudentId').value = '';
     document.getElementById('cancelEditBtn').style.display = 'none';
+    document.getElementById('studentLevel').value = '';
+    addEnrollmentRow();
+    
     Swal.fire('تم', 'تم تسجيل التلميذ بنجاح', 'success');
 }
 
 function renderStudentsTable() {
     let search = document.getElementById('searchStudent').value.toLowerCase();
     let filtered = students.filter(s => s.name.toLowerCase().includes(search));
-    if(filtered.length === 0) { document.getElementById('studentsTable').innerHTML = '<p class="text-center text-muted">لا يوجد تلاميذ</p>'; return; }
-    let html = '<table class="table table-bordered"><thead><tr><th>#</th><th>الاسم</th><th>المستوى</th><th>المجموعة</th><th>الأستاذ/المادة</th><th>المبلغ</th><th>تاريخ التسجيل</th><th></th></tr></thead><tbody>';
+    if(filtered.length === 0) { 
+        document.getElementById('studentsTable').innerHTML = '<p class="text-center">لا يوجد تلاميذ</p>'; 
+        return; 
+    }
+    let html = '<table class="table table-bordered"><thead><tr><th>#</th><th>الاسم</th><th>المستوى</th><th>المواد المسجل فيها</th><th>المجموع الشهري</th><th></th></tr></thead><tbody>';
     filtered.forEach((s, idx) => {
+        let subjectsList = s.enrollments.map(e => `<div class="subject-badge" style="display:block;margin:5px 0">📘 ${e.subject} (${e.price} درهم/شهر)<br><small>📅 من تاريخ: ${e.startDate}<br>👨‍🏫 ${e.teacherName}</small></div>`).join('');
         html += `<tr>
             <td>${idx+1}</td>
-            <td>${s.name}</td>
+            <td class="fw-bold">${s.name}</td>
             <td>${s.level}</td>
-            <td>${s.enrollment.groupName}<br><small>فصل ${s.enrollment.classNumber}</small></td>
-            <td>${s.enrollment.teacherName}<br><small>${s.enrollment.subject}</small></td>
-            <td>${s.enrollment.totalPrice} درهم</td>
-            <td>${s.enrollment.date}</td>
+            <td>${subjectsList}</td>
+            <td>${s.totalPrice} درهم/شهر</td>
             <td><button class="btn btn-sm btn-info" onclick="editStudent(${s.id})"><i class="fas fa-edit"></i></button> <button class="btn btn-sm btn-danger" onclick="deleteStudent(${s.id})"><i class="fas fa-trash"></i></button></td>
         </tr>`;
     });
@@ -640,22 +723,18 @@ function editStudent(id) {
     document.getElementById('studentLevel').value = s.level;
     document.getElementById('billingType').value = s.billing.type;
     document.getElementById('discountPercent').value = s.billing.discount;
-    updateGroupSelects();
-    setTimeout(() => {
-        let select = document.getElementById('studentGroupSelect');
-        for(let i=0; i<select.options.length; i++) {
-            if(select.options[i].value == s.enrollment.groupId) {
-                select.selectedIndex = i;
-                break;
-            }
-        }
-        calculatePrice();
-    }, 100);
+    
+    document.getElementById('enrollmentsContainer').innerHTML = '';
+    for(let e of s.enrollments) {
+        addEnrollmentRow(e.groupId, e.price, e.startDate);
+    }
+    updateGroupSelectsOptions();
+    updateTotalPrice();
     document.getElementById('cancelEditBtn').style.display = 'inline-block';
 }
 
 function deleteStudent(id) {
-    Swal.fire({ title: 'تأكيد الحذف', text: 'هل أنت متأكد من حذف هذا التلميذ؟', icon: 'warning', showCancelButton: true, confirmButtonText: 'نعم', cancelButtonText: 'إلغاء' }).then(res => {
+    Swal.fire({ title: 'تأكيد', text: 'حذف هذا التلميذ؟', icon: 'warning', showCancelButton: true }).then(res => {
         if(res.isConfirmed) {
             students = students.filter(s => s.id !== id);
             saveAll();
@@ -664,23 +743,23 @@ function deleteStudent(id) {
     });
 }
 
-// ===================== دوال المصاريف والحضور =====================
+// ===================== دوال المصاريف =====================
 function addExpense() {
     let amount = parseFloat(document.getElementById('expenseAmount').value);
     let category = document.getElementById('expenseCat').value;
     let desc = document.getElementById('expenseDesc').value;
-    if(isNaN(amount) || amount <= 0) { Swal.fire('تنبيه', 'الرجاء إدخال مبلغ صحيح', 'warning'); return; }
+    if(isNaN(amount) || amount <= 0) { Swal.fire('تنبيه', 'أدخل مبلغاً صحيحاً', 'warning'); return; }
     expenses.push({ id: Date.now(), amount, category, description: desc || 'بدون وصف', date: new Date().toISOString().split('T')[0] });
     saveAll();
     updateUI();
     document.getElementById('expenseAmount').value = '';
     document.getElementById('expenseDesc').value = '';
-    Swal.fire('تم', 'تمت إضافة المصروف', 'success');
+    Swal.fire('تم', 'تمت الإضافة', 'success');
 }
 
 function renderExpensesList() {
     let list = document.getElementById('expensesList');
-    if(expenses.length === 0) { list.innerHTML = '<p class="text-center text-muted">لا توجد مصاريف مسجلة</p>'; return; }
+    if(expenses.length === 0) { list.innerHTML = '<p class="text-center">لا توجد مصاريف</p>'; return; }
     let html = '<table class="table table-sm"><thead><tr><th>التاريخ</th><th>الفئة</th><th>الوصف</th><th>المبلغ</th><th></th></tr></thead><tbody>';
     expenses.slice().reverse().forEach(e => {
         html += `<tr><td>${e.date}</td><td>${e.category}</td><td>${e.description}</td><td>${e.amount} درهم</td><td><button class="btn btn-sm btn-danger" onclick="deleteExpense(${e.id})"><i class="fas fa-trash"></i></button></td></tr>`;
@@ -697,7 +776,7 @@ function deleteExpense(id) {
 
 function updateStats() {
     let totalStudents = students.length;
-    let totalRevenue = students.reduce((s, stu) => s + stu.enrollment.totalPrice, 0);
+    let totalRevenue = students.reduce((s, stu) => s + stu.totalPrice, 0);
     let currentMonth = new Date().toISOString().slice(0,7);
     let monthlyExpenses = expenses.filter(e => e.date.startsWith(currentMonth)).reduce((s,e) => s + e.amount, 0);
     document.getElementById('statStudents').innerText = totalStudents;
@@ -708,62 +787,164 @@ function updateStats() {
     let ctx = document.getElementById('revenueChart').getContext('2d');
     let months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
     let data = new Array(12).fill(0);
-    students.forEach(s => { let m = new Date(s.enrollment.date).getMonth(); data[m] += s.enrollment.totalPrice; });
-    chart = new Chart(ctx, { type: 'bar', data: { labels: months, datasets: [{ label: 'المداخيل (درهم)', data: data, backgroundColor: '#667eea', borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: true } });
+    students.forEach(s => {
+        s.enrollments.forEach(e => {
+            let m = new Date(e.startDate).getMonth();
+            data[m] += e.price;
+        });
+    });
+    chart = new Chart(ctx, { type: 'bar', data: { labels: months, datasets: [{ label: 'المداخيل الشهرية', data: data, backgroundColor: '#667eea' }] } });
+}
+
+// ===================== دوال الحضور والدفع (المهمة) =====================
+function getSessionDates(groupInfo, year, month) {
+    let daysMap = { 'السبت':6, 'الأحد':0, 'الإثنين':1, 'الثلاثاء':2, 'الأربعاء':3, 'الخميس':4, 'الجمعة':5 };
+    let targetDay1 = daysMap[groupInfo.session1.day];
+    let targetDay2 = daysMap[groupInfo.session2.day];
+    let dates = [];
+    let d = new Date(year, month-1, 1);
+    while(d.getMonth() === month-1) {
+        if(d.getDay() === targetDay1 || d.getDay() === targetDay2) {
+            dates.push(d.toISOString().split('T')[0]);
+        }
+        d.setDate(d.getDate()+1);
+    }
+    return dates;
+}
+
+function isStudentEnrolledInMonth(enrollmentStartDate, year, month) {
+    let start = new Date(enrollmentStartDate);
+    let startYear = start.getFullYear();
+    let startMonth = start.getMonth() + 1;
+    if(year > startYear) return true;
+    if(year === startYear && month >= startMonth) return true;
+    return false;
 }
 
 function loadAttendance() {
     let groupId = document.getElementById('attendanceGroupSelect').value;
     let month = document.getElementById('attendanceMonth').value;
-    if(!groupId || !month) { Swal.fire('تنبيه', 'الرجاء اختيار المجموعة والشهر', 'warning'); return; }
+    if(!groupId || !month) { Swal.fire('تنبيه', 'اختر المجموعة والشهر', 'warning'); return; }
     
-    let groupStudents = students.filter(s => s.enrollment.groupId == groupId);
-    if(groupStudents.length === 0) { document.getElementById('attendanceTable').innerHTML = '<div class="alert alert-info text-center">لا يوجد تلاميذ مسجلون في هذه المجموعة</div>'; return; }
+    let [year, monthNum] = month.split('-').map(Number);
     
+    // البحث عن معلومات المجموعة
     let groupInfo = null;
+    let groupTeacher = null;
     for(let t of teachers) {
         let g = t.groups.find(g => g.id == groupId);
-        if(g) { groupInfo = g; break; }
+        if(g) { 
+            groupInfo = g; 
+            groupTeacher = t;
+            break; 
+        }
     }
-    if(!groupInfo) { document.getElementById('attendanceTable').innerHTML = '<div class="alert alert-danger text-center">المجموعة غير موجودة</div>'; return; }
+    if(!groupInfo) { document.getElementById('attendanceTable').innerHTML = '<div class="alert alert-danger">المجموعة غير موجودة</div>'; return; }
     
-    let daysMap = { 'السبت':6, 'الأحد':0, 'الإثنين':1, 'الثلاثاء':2, 'الأربعاء':3, 'الخميس':4, 'الجمعة':5 };
-    let targetDay = daysMap[groupInfo.session1.day];
-    let [year, monthNum] = month.split('-').map(Number);
-    let dates = [];
-    let d = new Date(year, monthNum-1, 1);
-    while(d.getMonth() === monthNum-1) {
-        if(d.getDay() === targetDay) dates.push(d.toISOString().split('T')[0]);
-        d.setDate(d.getDate()+1);
+    // البحث عن التلاميذ المسجلين في هذه المجموعة
+    let groupStudents = students.filter(s => s.enrollments.some(e => e.groupId == groupId));
+    if(groupStudents.length === 0) { 
+        document.getElementById('attendanceTable').innerHTML = '<div class="alert alert-info">لا يوجد تلاميذ مسجلون في هذه المجموعة</div>'; 
+        return; 
     }
-    if(dates.length === 0) { document.getElementById('attendanceTable').innerHTML = '<div class="alert alert-warning text-center">لا توجد حصص في هذا الشهر</div>'; return; }
     
-    let html = `<table class="table table-bordered"><thead><tr><th>التلميذ</th>${dates.map(d=>`<th>${d.slice(5)}</th>`).join('')}<th>نسبة الحضور</th><th>حالة الدفع</th></tr></thead><tbody>`;
+    // جلب أيام الحصص (السبت والأربعاء مثلاً)
+    let sessionDates = getSessionDates(groupInfo, year, monthNum);
+    if(sessionDates.length === 0) { 
+        document.getElementById('attendanceTable').innerHTML = '<div class="alert alert-warning">لا توجد حصص في هذا الشهر</div>'; 
+        return; 
+    }
+    
+    // بناء الجدول
+    let html = `<div class="mb-3"><strong>📚 المجموعة:</strong> ${groupInfo.name} | <strong>👨‍🏫 الأستاذ:</strong> ${groupTeacher.name} (${groupTeacher.subject}) | <strong>📅 أيام الحصص:</strong> ${groupInfo.session1.day} / ${groupInfo.session2.day}</div>`;
+    html += `<div class="table-responsive"><table class="table table-bordered table-attendance"><thead>`;
+    html += `<tr><th style="min-width:120px">التلميذ</th><th style="min-width:100px">تاريخ التسجيل</th>`;
+    for(let date of sessionDates) {
+        html += `<th style="min-width:60px">${date.slice(5)}</th>`;
+    }
+    html += `<th>نسبة الحضور</th><th>حالة الدفع<br>(شهر ${monthNum}/${year})</th></tr></thead><tbody>`;
+    
     for(let student of groupStudents) {
+        let enrollment = student.enrollments.find(e => e.groupId == groupId);
+        let startDate = enrollment.startDate;
+        let isEnrolled = isStudentEnrolledInMonth(startDate, year, monthNum);
         let key = `${groupId}_${student.id}_${month}`;
         if(!attendance[key]) attendance[key] = {};
+        
+        html += `<tr>`;
+        html += `<td class="fw-bold">${student.name}</td>`;
+        html += `<td>${startDate}</td>`;
+        
         let presentCount = 0;
-        html += `<tr><td class="fw-bold">${student.name}</td>`;
-        for(let date of dates) {
-            let present = attendance[key][date] !== false;
-            if(present) presentCount++;
-            html += `<td class="attendance-cell ${present?'present':'absent'}" onclick="toggleAttendance('${groupId}',${student.id},'${month}','${date}')">${present?'✅ حاضر':'❌ غائب'} <td>`;
+        let totalSessions = 0;
+        
+        for(let date of sessionDates) {
+            let sessionDate = new Date(date);
+            let isActive = isStudentEnrolledInMonth(startDate, sessionDate.getFullYear(), sessionDate.getMonth()+1);
+            
+            if(isActive) {
+                totalSessions++;
+                let isPresent = attendance[key][date] === true;
+                if(isPresent) presentCount++;
+                let status = attendance[key][date] === true ? 'present' : (attendance[key][date] === false ? 'absent' : null);
+                let displayStatus = status === 'present' ? '✅' : (status === 'absent' ? '❌' : '⚪');
+                let title = status === 'present' ? 'حاضر - انقر لتغيير' : (status === 'absent' ? 'غائب - انقر لتغيير' : 'لم يسجل بعد - انقر للتسجيل');
+                html += `<td class="attendance-cell ${status === 'present' ? 'present' : (status === 'absent' ? 'absent' : '')}" 
+                            onclick="toggleAttendance('${groupId}',${student.id},'${month}','${date}')" 
+                            style="cursor:pointer; text-align:center; font-size:1.2rem;" title="${title}">
+                            ${displayStatus}
+                         </td>`;
+            } else {
+                html += `<td class="not-enrolled" style="background:#f3f4f6; color:#9ca3af; text-align:center;" title="لم يكن مسجلاً في هذا الشهر">—</td>`;
+            }
         }
-        let percent = Math.round(presentCount/dates.length*100);
+        
+        let percent = totalSessions > 0 ? Math.round(presentCount/totalSessions*100) : 0;
         let percentClass = percent >= 80 ? 'text-success' : (percent >= 50 ? 'text-warning' : 'text-danger');
-        html += `<td class="${percentClass} fw-bold">${percent}%</td>`;
+        html += `<td class="${percentClass} fw-bold">${percent}% (${presentCount}/${totalSessions})</td>`;
+        
+        // حالة الدفع
         let paymentKey = `${student.id}_${month}`;
-        let paid = payments[paymentKey] === true;
-        html += `<td><span class="payment-badge ${paid?'payment-paid':'payment-overdue'}" onclick="togglePayment(${student.id},'${month}')">${paid?'✅ مدفوع':'❌ غير مدفوع'}</span></td></tr>`;
+        let isPaid = payments[paymentKey] === true;
+        let paymentClass = isPaid ? 'payment-paid' : 'payment-overdue';
+        let paymentText = isPaid ? '✅ مدفوع' : '❌ غير مدفوع';
+        
+        // إذا كان التلميذ لم يكن مسجلاً في هذا الشهر، نعرض حالة مختلفة
+        if(!isEnrolled) {
+            paymentClass = 'payment-not-enrolled';
+            paymentText = '— غير مسجل';
+            html += `<td class="${paymentClass}" style="background:#f3f4f6; color:#9ca3af;">${paymentText}</td>`;
+        } else {
+            html += `<td><span class="payment-badge ${paymentClass}" onclick="togglePayment(${student.id},'${month}')" style="cursor:pointer;">${paymentText}</span></td>`;
+        }
+        
+        html += `</tr>`;
     }
-    html += '</tbody></table><div class="small text-muted mt-2">💡 انقر على أيقونة الحضور أو الدفع لتغيير الحالة</div>';
+    
+    html += `</tbody></table></div>`;
+    html += `<div class="alert alert-secondary mt-2 small">
+        <i class="fas fa-info-circle"></i> 
+        <strong>توضيح:</strong> 
+        <span class="badge bg-success">✅</span> حاضر | 
+        <span class="badge bg-danger">❌</span> غائب | 
+        <span class="badge bg-light">—</span> لم يكن مسجلاً في هذا الشهر |
+        انقر على أيقونة الحضور أو الدفع لتغيير الحالة
+    </div>`;
+    
     document.getElementById('attendanceTable').innerHTML = html;
 }
 
 function toggleAttendance(groupId, studentId, month, date) {
     let key = `${groupId}_${studentId}_${month}`;
     if(!attendance[key]) attendance[key] = {};
-    attendance[key][date] = !(attendance[key][date] === false);
+    // الحالات: undefined -> true -> false -> undefined
+    if(attendance[key][date] === undefined) {
+        attendance[key][date] = true;  // حاضر
+    } else if(attendance[key][date] === true) {
+        attendance[key][date] = false; // غائب
+    } else {
+        delete attendance[key][date];   // إعادة تعيين (لم يسجل)
+    }
     saveAll();
     loadAttendance();
 }
@@ -773,6 +954,17 @@ function togglePayment(studentId, month) {
     payments[key] = !payments[key];
     saveAll();
     loadAttendance();
+}
+
+function updateGroupSelects() {
+    let attSelect = document.getElementById('attendanceGroupSelect');
+    attSelect.innerHTML = '<option value="">-- اختر مجموعة --</option>';
+    for(let t of teachers) {
+        for(let g of t.groups) {
+            attSelect.innerHTML += `<option value="${g.id}">${g.name} (${t.name} - ${t.subject}) | 📅 ${g.session1.day} / ${g.session2.day}</option>`;
+        }
+    }
+    updateGroupSelectsOptions();
 }
 
 function updateTeacherSelect() {
@@ -804,23 +996,44 @@ function populateHours() {
 // ===================== الأحداث =====================
 document.getElementById('updateClassesBtn').addEventListener('click', () => {
     let v = parseInt(document.getElementById('numClasses').value);
-    if(v>0 && v<=30) { numClasses = v; saveAll(); updateUI(); Swal.fire('تم', `تم تحديث عدد الفصول إلى ${v}`, 'success'); }
-    else Swal.fire('خطأ', 'الرجاء إدخال عدد بين 1 و30', 'error');
+    if(v>0 && v<=30) { numClasses = v; saveAll(); updateUI(); Swal.fire('تم', 'تم التحديث', 'success'); }
+    else Swal.fire('خطأ', 'عدد بين 1 و30', 'error');
 });
 document.getElementById('addTeacherBtn').addEventListener('click', addTeacher);
 document.getElementById('addGroupBtn').addEventListener('click', addGroup);
 document.getElementById('studentForm').addEventListener('submit', saveStudent);
 document.getElementById('addExpenseBtn').addEventListener('click', addExpense);
 document.getElementById('loadAttendanceBtn').addEventListener('click', loadAttendance);
-document.getElementById('studentLevel').addEventListener('change', () => { updateGroupSelects(); calculatePrice(); });
-document.getElementById('billingType').addEventListener('change', calculatePrice);
-document.getElementById('discountPercent').addEventListener('input', calculatePrice);
+document.getElementById('studentLevel').addEventListener('change', () => { updateGroupSelectsOptions(); updateTotalPrice(); });
+document.getElementById('billingType').addEventListener('change', updateTotalPrice);
+document.getElementById('discountPercent').addEventListener('input', updateTotalPrice);
 document.getElementById('cancelEditBtn').addEventListener('click', () => {
     document.getElementById('studentForm').reset();
+    document.getElementById('enrollmentsContainer').innerHTML = '';
     document.getElementById('editStudentId').value = '';
     document.getElementById('cancelEditBtn').style.display = 'none';
+    document.getElementById('studentLevel').value = '';
+    addEnrollmentRow();
 });
 document.getElementById('searchStudent').addEventListener('input', renderStudentsTable);
+document.getElementById('addSubjectBtn').addEventListener('click', () => addEnrollmentRow());
+
+document.getElementById('durationSlider').addEventListener('input', function() {
+    document.getElementById('durationValue').innerText = this.value;
+    checkAvailability(1);
+    checkAvailability(2);
+});
+document.getElementById('breakSlider').addEventListener('input', function() {
+    document.getElementById('breakValue').innerText = this.value;
+});
+
+['day1','hour1','minute1','day2','hour2','minute2'].forEach(id => {
+    let el = document.getElementById(id);
+    if(el) el.addEventListener('change', () => {
+        if(id.includes('1')) checkAvailability(1);
+        else checkAvailability(2);
+    });
+});
 
 window.deleteTeacher = deleteTeacher;
 window.deleteGroup = deleteGroup;
@@ -833,6 +1046,7 @@ window.togglePayment = togglePayment;
 // بدء التشغيل
 populateHours();
 loadAll();
+addEnrollmentRow();
 </script>
 </body>
 </html>
